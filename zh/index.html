@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh" data-theme-default="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Atlas — 用 Three.js 带一个 token 走完 Qwen4-35B-A3B 的 50 秒拆解</title>
+<meta name="description" content="对 X(@SashaSawX) 50 秒视频的 rea-video 拆解：单文件 Three.js 可视化 Neural Atlas，40 个解码层、Token inspector 面板、基于记录的前向推理，代码/模板渲染 100%。">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b14" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/x-neural-atlas-1213/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/x-neural-atlas-1213/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/x-neural-atlas-1213/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/x-neural-atlas-1213/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/x-neural-atlas-1213/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>视频拆解 · X 短片 / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a class="on" href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">视频拆解 · X 短片</p>
+<h1>一个 token，<br>走完整个网络<br><em>Neural Atlas · Qwen4-35B-A3B</em></h1>
+<p class="lede">把 Qwen4-35B-A3B 的 40 个解码层铺成 Three.js 3D 堆栈，让一个 token 从嵌入到输出走过整句话。50 秒视频是应用的录屏——代码/模板渲染 100%，无音轨。</p>
+</div><dl class="hero-meta">
+<dt>原视频</dt><dd>Sasha Saw (@SashaSawX)<br>X · 2026-12-13</dd>
+<dt>发布</dt><dd>2026-12-13 · 0:50 · 3340×2160</dd>
+<dt>对象</dt><dd>Neural Atlas · Qwen4-35B-A3B · Three.js · recorded inference</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目录</div>
+<a href="#s1">概览</a>
+<a href="#s2">展示了什么</a>
+<a href="#s3">画面构成</a>
+<a href="#s4">运动</a>
+<a href="#s5">制作方式</a>
+<a href="#s6">规格</a>
+<a href="#s7">来源</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>概览</h2>
+<p>一段 50.2 秒、略宽于竖屏（3340×2160）的短片。没有音频，画面是一个 Web 应用：左侧和中央是 40 个解码层的 3D 堆栈，右侧 Token inspector 显示当前 token 的向量和下一 token 概率。应用是 qwen-atlas 仓库里的单文件 index.html，可离线运行。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">50.2 秒</span><span class="k">视频长度</span></div>
+<div class="kpi"><span class="v">40 层</span><span class="k">解码层 · 每层 256 experts</span></div>
+<div class="kpi"><span class="v">35B / 3B</span><span class="k">核心参数 / 激活</span></div>
+<div class="kpi"><span class="v">100%</span><span class="k">rea-video 代码/模板渲染判定</span></div>
+</div>
+<p class="small">数字来自 ffprobe、rea-video 分解与公开的 qwen-atlas README。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>展示了什么</h2>
+<p>应用名为 Neural Atlas。顶部标签是 Model view、Layer view、Parameters，右上角有 Field guide 和设置。Model view 给每一层一个 32×64 网格，亮度表示该层 2,048 个测量值的相对幅度；解码层显示注意力输入，并在该阶段切换为专家输入。</p>
+<ul><li>Model view — 40 层 3D 旋转，打开一层追踪矩阵运算</li><li>Layer view — 8 个路由组 + 1 个共享组，各显示 gate、up、down 投影与播放脉冲</li><li>Parameters — 以面积表示学习到的数值数量，Matrix flow 给出精确形状与运算顺序</li></ul>
+<p>Token inspector 显示当前 token “the”（ID 279）及其 2,048 维向量（正数青色、负数紫色），以及下一 token 概率：lazy 95.8%、dog 0.4%、slow 0.4%、“_” 0.2%，并写着“Greedy decoding picks the top score.”。底部时间线为“The quick brown fox jumps over the” 7/10 tokens，标注“Recorded inference”。</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>画面构成</h2>
+<p>背景深海军蓝（#0b0f1a 系）。3D 堆栈从左侧青色 Embedding 开始，逐层由绿、蓝、紫过渡到品红，最后是金色输出层。每层都是 256 个 experts 的薄块网格，之间伸出青/紫色注意力连线。层上方有 &#x27;Embedding&#x27;、&#x27;Layer 18&#x27;、&#x27;GatedDeltaNet&#x27;、&#x27;Sparse attention&#x27; 等标签，输出块旁挂着下一个 token “lazy” 的小标签。</p>
+<p>左下角提示 &#x27;Drag to orbit&#x27;、&#x27;Zoom on a layer to open it&#x27;、&#x27;Click to inspect&#x27;；中间有播放控制（&#x27;Step by Token&#x27;、1×、&#x27;L18 · Expert input&#x27;）；时间线显示 token 芯片和 7/10。界面用玻璃面板、细边框和小号等宽标签。</p>
+<figure><img src="../assets/frames/f_0.3.jpg" alt="开场 — 全模型视图与 Token inspector" width="1114" height="720"><figcaption><b>00:00.3</b> 开场 — 全模型视图与 Token inspector</figcaption></figure>
+<figure><img src="../assets/frames/f_12.jpg" alt="打开一层 — &#x27;Layer 32 · Sparse attention&#x27; 标注" width="1114" height="720"><figcaption><b>00:12</b> 打开一层 — &#x27;Layer 32 · Sparse attention&#x27; 标注</figcaption></figure>
+<figure><img src="../assets/frames/f_27.jpg" alt="Layer 24 · GatedDeltaNet 视图" width="1114" height="720"><figcaption><b>00:27</b> Layer 24 · GatedDeltaNet 视图</figcaption></figure>
+<figure><img src="../assets/frames/f_43.jpg" alt="后段 — 放大移动图层" width="1114" height="720"><figcaption><b>00:43</b> 后段 — 放大移动图层</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>运动</h2>
+<p>2fps 采样帧差在前 9 秒只有 0.6–1.4（近乎静止），之后跳到 3–10，并在 17 秒、28 秒回落到 0.66——推动画面的是飞向图层的镜头移动与放大，而非切换。峰值 11.55（43 秒）。在缩小副本上 rea-video 统计为 2 个镜头（0–21.6 / 21.6–50.2）、1.2 次/分切换、平均 25.1 秒，无实拍镜头。</p>
+<figure><img src="../assets/svg/zh/curve.svg" alt="运动" width="1400" height="760"><figcaption><b>FRAME DELTA</b></figcaption></figure>
+<p class="small">4K 原片在 21.7 秒和 26.3 秒处检出三个边界（随缩放而异）。元数据 r_frame_rate 240fps、平均 54.78fps（2,750 帧）——可变帧率。</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>制作方式</h2>
+<p>rea-video 的判定是“代码/模板渲染 100%”。原片是一个 Three.js 单 HTML 文件（index.html），把字体、着色器、4 段推理录像、权重样本和许可证都打包在内，可离线运行。示例是 MLX Community 4 位检查点上记录的前向传播：HTML 内含测量值与少量权重样本，并在浏览器里演示算术；向量样本四舍五入为 16 位浮点，top-token 分数来自原始计算。</p>
+<p>该转换版的逻辑参数为 55,964,573,296：35B 核心 35,016,578,176 + 第 2 层 n-gram 模块 20,501,423,872 + 视觉编码器 446,571,248。文本时视觉闲置。提示词为无聊天模板的纯文本，temperature 会重新缩放分布但保留记录的贪心路径。</p>
+<figure><img src="../assets/svg/zh/ref01.svg" alt="制作方式" width="1600" height="900"><figcaption><b>PARAMETERS</b></figcaption></figure>
+<p class="small">rea-video 未启用 VLM，按像素统计判断，属代码/模板渲染估计，与录屏的区分并非完美。</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>规格</h2>
+<div class="tablewrap"><table class="plain"><tbody><tr><td>长度</td><td>50.201 秒</td></tr><tr><td>分辨率 · fps</td><td>3340×2160 · 元数据 r_frame_rate 240fps / 平均 54.78fps（2,750 帧，可变）</td></tr><tr><td>编码 · 码率</td><td>H.264 High L5.2 · 约 14.5 Mbps</td></tr><tr><td>文件大小</td><td>90.9 MB (90,858,294 bytes)</td></tr><tr><td>音频</td><td>无 — 仅一条视频流</td></tr><tr><td>发布</td><td>2026-12-13 · X (@SashaSawX · Sasha Saw)</td></tr><tr><td>公开数据</td><td>播放 171,751 · 点赞 1,562（0.91%）· 转发 180 · 评论 56</td></tr><tr><td>项目</td><td>github.com/SashaSaw/qwen-atlas — Neural Atlas（单 index.html）</td></tr></tbody></table></div>
+<p>rea-video 分解（1280×828 副本）：2 个镜头、1.2 次/分、平均 25.1 秒、代码/模板渲染 100%、76 条包装文字（硬切 38 · 缩放弹出 4 · 打字机 2 · 滑入 1）。首次在 4K 240fps 原片上（按 54.78fps 处理）于包装阶段出现段错误，改用缩放副本重跑。</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>来源</h2>
+<p>视频与可视化的权利归发布者 Sasha Saw(@SashaSawX) 与 qwen-atlas 仓库所有。本页是引用数字与画面的拆解笔记，不托管原 mp4。权利方要求即下架。</p>
+<p>社交短片没有字幕与章节，且本视频没有音轨，因此不设脚本段落。工具：yt-dlp（下载·元数据）、ffprobe/ffmpeg（规格·帧·变化曲线）、rea-video decompose（--no-stems --no-asr）、qwen-atlas README（技术细节）。</p>
+<p><a href="https://x.com/SashaSawX/status/2131923400427753764" target="_blank" rel="noopener">原帖（X）</a></p>
+<p><a href="https://github.com/SashaSaw/qwen-atlas" target="_blank" rel="noopener">GitHub — SashaSaw/qwen-atlas</a></p>
+</section>
+<p class="small" style="padding-bottom:40px">原视频、画面与可视化的权利归发布者与仓库所有。本页为引用性拆解笔记，不托管原 mp4。</p>
+</main></div></div>
+<footer><div class="wrap">
+<div>原视频：Sasha Saw (@SashaSawX) · X, 2026-12-13 · Neural Atlas<br>영상 해부 · 정리 dogebi</div><div>分析：yt-dlp · ffmpeg · rea-video<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="zh";</script>
+<script src="../theme.js" defer></script>
+<script>
+document.documentElement.style.scrollBehavior="auto";
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+</script></body></html>

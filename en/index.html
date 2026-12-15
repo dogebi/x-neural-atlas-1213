@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en" data-theme-default="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Atlas — a 50-second Three.js walk of one token through Qwen4-35B-A3B, teardown</title>
+<meta name="description" content="Teardown of a 50-second X clip (@SashaSawX) decomposed with rea-video: &#x27;Neural Atlas&#x27;, a single-file Three.js explorer of 40 decoder layers, a token inspector panel, recorded forward-pass inference, code/template render 100%.">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b14" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/x-neural-atlas-1213/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/x-neural-atlas-1213/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/x-neural-atlas-1213/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/x-neural-atlas-1213/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/x-neural-atlas-1213/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>VIDEO TEARDOWN · X CLIP / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a class="on" href="../en/">EN</a><a href="../zh/">中文</a><a href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">VIDEO TEARDOWN · X CLIP</p>
+<h1>One token,<br>through the network<br><em>Neural Atlas · Qwen4-35B-A3B</em></h1>
+<p class="lede">Qwen4-35B-A3B&#x27;s 40 decoder layers laid out as a Three.js 3D stack, following one token from embedding to output as it walks a sentence. The 50-second clip is a recording of the app: code/template render 100%, no audio.</p>
+</div><dl class="hero-meta">
+<dt>Source</dt><dd>Sasha Saw (@SashaSawX)<br>X · 2026-12-13</dd>
+<dt>Published</dt><dd>2026-12-13 · 0:50 · 3340×2160</dd>
+<dt>Subject</dt><dd>Neural Atlas · Qwen4-35B-A3B · Three.js · recorded inference</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">Contents</div>
+<a href="#s1">At a glance</a>
+<a href="#s2">What it shows</a>
+<a href="#s3">Scene composition</a>
+<a href="#s4">Motion</a>
+<a href="#s5">How it was made</a>
+<a href="#s6">Specs</a>
+<a href="#s7">Source</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>At a glance</h2>
+<p>One 50.2-second clip, slightly wider than vertical (3340×2160). No audio, and the screen is a single web app: 40 decoder layers stacked as 3D blocks on the left and centre, a Token inspector on the right showing the current token&#x27;s vector and next-token probabilities. The app is Neural Atlas, a single index.html in the qwen-atlas repository that runs offline.</p>
+<div class="kpis">
+<div class="kpi"><span class="v">50.2 s</span><span class="k">running time</span></div>
+<div class="kpi"><span class="v">40 layers</span><span class="k">decoder layers · 256 experts/layer</span></div>
+<div class="kpi"><span class="v">35B / 3B</span><span class="k">core parameters / active</span></div>
+<div class="kpi"><span class="v">100%</span><span class="k">rea-video code/template render</span></div>
+</div>
+<p class="small">Figures from ffprobe, the rea-video decomposition and the public qwen-atlas README.</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>What it shows</h2>
+<p>The app is called Neural Atlas. Top tabs are Model view, Layer view and Parameters; top right has Field guide and settings. Model view gives each layer a 32×64 grid whose brightness is the magnitude of 2,048 measured values relative to that sheet; decoder sheets show attention inputs and switch to the expert input at that stage.</p>
+<ul><li>Model view — 40 layers rotatable in 3D; open a layer to trace its matrix operations</li><li>Layer view — eight routed groups + one shared group, each with gate, up and down projections and a playback pulse</li><li>Parameters — area encodes learned values; Matrix flow shows exact shapes and operation order</li></ul>
+<p>The Token inspector shows the current token &#x27;the&#x27; (ID 279) with its 2,048-dim vector as positive (cyan) and negative (violet), then next-token probabilities — lazy 95.8%, dog 0.4%, slow 0.4%, &#x27;_&#x27; 0.2% — and the line &#x27;Greedy decoding picks the top score.&#x27; The bottom timeline reads &#x27;The quick brown fox jumps over the&#x27; at 7/10 tokens with a &#x27;Recorded inference&#x27; badge.</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>Scene composition</h2>
+<p>Background is deep navy (#0b0f1a family). The 3D stack starts with a cyan Embedding on the left, shifts through green, blue, violet and magenta per layer, and ends in a golden output layer. Each layer stacks thin blocks for 256 experts in a grid, with cyan/violet attention connections between them. Labels like &#x27;Embedding&#x27;, &#x27;Layer 18&#x27;, &#x27;GatedDeltaNet&#x27; and &#x27;Sparse attention&#x27; sit above layers, and a &#x27;lazy&#x27; next-token chip hangs beside the output block.</p>
+<p>Bottom-left hints read &#x27;Drag to orbit&#x27;, &#x27;Zoom on a layer to open it&#x27;, &#x27;Click to inspect&#x27;; centre has playback controls (&#x27;Step by Token&#x27;, 1×, &#x27;L18 · Expert input&#x27;); the timeline shows token chips and 7/10. The UI uses glass panels, hairline borders and small monospace labels.</p>
+<figure><img src="../assets/frames/f_0.3.jpg" alt="Opening — whole-model view and Token inspector" width="1114" height="720"><figcaption><b>00:00.3</b> Opening — whole-model view and Token inspector</figcaption></figure>
+<figure><img src="../assets/frames/f_12.jpg" alt="A layer opened — &#x27;Layer 32 · Sparse attention&#x27; callout" width="1114" height="720"><figcaption><b>00:12</b> A layer opened — &#x27;Layer 32 · Sparse attention&#x27; callout</figcaption></figure>
+<figure><img src="../assets/frames/f_27.jpg" alt="Layer 24 · GatedDeltaNet view" width="1114" height="720"><figcaption><b>00:27</b> Layer 24 · GatedDeltaNet view</figcaption></figure>
+<figure><img src="../assets/frames/f_43.jpg" alt="Late section — zoomed layer with camera motion" width="1114" height="720"><figcaption><b>00:43</b> Late section — zoomed layer with camera motion</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>Motion</h2>
+<p>The 2 fps frame delta sits at 0.6–1.4 for the first 9 seconds (nearly still), jumps to 3–10, and drops back to 0.66 at 17 s and 28 s — camera flights and zoom-ins toward layers, not cuts, are what move the picture. The peak is 11.55 at 43 s. From the downscaled copy rea-video counted 2 shots (0–21.6 / 21.6–50.2), 1.2 cuts per minute, a 25.1 s average shot and no live-action shots.</p>
+<figure><img src="../assets/svg/en/curve.svg" alt="Motion" width="1400" height="760"><figcaption><b>FRAME DELTA</b></figcaption></figure>
+<p class="small">The 4K original showed three boundaries at 21.7 s and 26.3 s (scale-dependent). Source metadata reports r_frame_rate 240 fps with a 54.78 fps average over 2,750 frames — variable frame rate.</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>How it was made</h2>
+<p>rea-video&#x27;s verdict is &#x27;code/template render 100%&#x27;. The original is one Three.js HTML file (index.html) carrying its fonts, shaders, four recordings, weight samples and licences, so it runs offline. The examples are recorded forward passes on the MLX Community 4-bit checkpoint — the HTML holds the measurements and small weight samples and runs arithmetic demonstrations in the browser; vector samples are rounded to 16-bit floats and top-token scores come from the original calculation.</p>
+<p>This conversion&#x27;s logical parameter count is 55,964,573,296: a 35,016,578,176-parameter core plus a 20,501,423,872 layer-2 n-gram module and a 446,571,248 vision encoder. Vision is idle for text. Prompts are plain text with no chat template, and temperature rescales the distribution while keeping the recorded greedy path.</p>
+<figure><img src="../assets/svg/en/ref01.svg" alt="How it was made" width="1600" height="900"><figcaption><b>PARAMETERS</b></figcaption></figure>
+<p class="small">rea-video ran without a VLM, judging from pixel statistics; it is an estimate of code/template render and not a perfect screen-recording discriminator.</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>Specs</h2>
+<div class="tablewrap"><table class="plain"><tbody><tr><td>Length</td><td>50.201 s</td></tr><tr><td>Resolution · fps</td><td>3340×2160 · metadata r_frame_rate 240 fps / 54.78 fps average (2,750 frames, variable)</td></tr><tr><td>Codec · bitrate</td><td>H.264 High L5.2 · about 14.5 Mbps</td></tr><tr><td>File size</td><td>90.9 MB (90,858,294 bytes)</td></tr><tr><td>Audio</td><td>none — a single video stream</td></tr><tr><td>Posted</td><td>2026-12-13 · X (@SashaSawX · Sasha Saw)</td></tr><tr><td>Public metrics</td><td>171,751 views · 1,562 likes (0.91%) · 180 reposts · 56 comments</td></tr><tr><td>Project</td><td>github.com/SashaSaw/qwen-atlas — Neural Atlas (single index.html)</td></tr></tbody></table></div>
+<p>rea-video decomposition (1280×828 copy): 2 shots, 1.2 cuts/min, 25.1 s average shot, code/template render 100%, 76 packaging text lines (hard in ×38, scale pop ×4, type-on ×2, slide in ×1). The first pass on the 4K 240 fps original (processed at 54.78 fps) segfaulted in the packaging stage, so it was re-run on the scaled copy.</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>Source</h2>
+<p>Rights in the video and the visualisation belong to the poster, Sasha Saw (@SashaSawX), and the qwen-atlas repository. This page is a teardown quoting figures and frames and does not host the original mp4. It will be removed on request.</p>
+<p>Social clips carry no captions or chapters and this one has no audio track, so there is no transcript section. Analysis: yt-dlp (download, metadata), ffprobe/ffmpeg (specs, frames, change curve), rea-video decompose (--no-stems --no-asr), qwen-atlas README (technical detail).</p>
+<p><a href="https://x.com/SashaSawX/status/2131923400427753764" target="_blank" rel="noopener">Original post (X)</a></p>
+<p><a href="https://github.com/SashaSaw/qwen-atlas" target="_blank" rel="noopener">GitHub — SashaSaw/qwen-atlas</a></p>
+</section>
+<p class="small" style="padding-bottom:40px">Rights in the video, frames and visualisation belong to the poster and repository. This teardown quotes them and does not host the mp4.</p>
+</main></div></div>
+<footer><div class="wrap">
+<div>Source: Sasha Saw (@SashaSawX) · X, 2026-12-13 · Neural Atlas<br>영상 해부 · 정리 dogebi</div><div>Analysis: yt-dlp · ffmpeg · rea-video<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="en";</script>
+<script src="../theme.js" defer></script>
+<script>
+document.documentElement.style.scrollBehavior="auto";
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+</script></body></html>

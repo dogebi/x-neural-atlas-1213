@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">NEURAL ATLAS / QWEN4-35B-A3B · LOGICAL PARAMETERS</text>
+<text x="88" y="196" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">この変換版の論理パラメータ構成</text>
+<text x="88" y="242" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="24" fill="#93a0b1">出典: qwen-atlas README · Qwen4-35B-A3B</text>
+<rect x="88" y="306" width="1010" height="150" rx="12" fill="#131a24" stroke="#2fd3a8" stroke-opacity=".55"/>
+<rect x="88" y="306" width="9" height="150" rx="4" fill="#2fd3a8"/>
+<text x="126" y="392.0" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="34" font-weight="600" fill="#eef2f7">35B コア（入出力テーブル含む）</text>
+<text x="1064" y="391.0" text-anchor="end" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="30" fill="#2fd3a8">35.02B</text>
+<rect x="88" y="478" width="1010" height="96" rx="12" fill="#131a24" stroke="#b9a6ff" stroke-opacity=".55"/>
+<rect x="88" y="478" width="9" height="96" rx="4" fill="#b9a6ff"/>
+<text x="126" y="537.0" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="34" font-weight="600" fill="#eef2f7">レイヤー 2 n-gram モジュール</text>
+<text x="1064" y="536.0" text-anchor="end" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="30" fill="#b9a6ff">20.50B</text>
+<rect x="88" y="596" width="1010" height="52" rx="12" fill="#131a24" stroke="#f5c66b" stroke-opacity=".55"/>
+<rect x="88" y="596" width="9" height="52" rx="4" fill="#f5c66b"/>
+<text x="126" y="633.0" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="34" font-weight="600" fill="#eef2f7">視覚エンコーダ（テキストでは待機）</text>
+<text x="1064" y="632.0" text-anchor="end" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="30" fill="#f5c66b">0.45B</text>
+<rect x="1150" y="306" width="362" height="332" rx="16" fill="#131a24" stroke="#243040"/>
+<text x="1331" y="412" text-anchor="middle" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="94" font-weight="700" fill="#eef2f7">55.96B</text>
+<text x="1331" y="452" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="23" fill="#93a0b1">logical parameters</text>
+<path d="M1190 490H1472" stroke="#243040"/>
+<text x="1331" y="544" text-anchor="middle" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="23" fill="#93a0b1">4bit MLX 変換版 — 元のリリースではない</text>
+<text x="88" y="858" font-family="'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif" font-size="21" fill="#93a0b1">元リリースの別個の multi-token prediction モジュールはこの変換にない</text>
+</svg>

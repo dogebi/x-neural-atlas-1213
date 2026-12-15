@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<rect width="1600" height="900" fill="#0b0f15"/>
+<g stroke="#243040" stroke-width="1" opacity=".45"><path d="M0 120H1600M0 812H1600"/></g>
+<text x="88" y="72" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="20" letter-spacing="3" fill="#93a0b1">NEURAL ATLAS / QWEN4-35B-A3B · LOGICAL PARAMETERS</text>
+<text x="88" y="196" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="58" font-weight="700" fill="#eef2f7">이 변환본의 논리 파라미터 구성</text>
+<text x="88" y="242" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="24" fill="#93a0b1">출처: qwen-atlas README · Qwen4-35B-A3B</text>
+<rect x="88" y="306" width="1010" height="150" rx="12" fill="#131a24" stroke="#2fd3a8" stroke-opacity=".55"/>
+<rect x="88" y="306" width="9" height="150" rx="4" fill="#2fd3a8"/>
+<text x="126" y="392.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="600" fill="#eef2f7">35B 코어 (입출력 테이블 포함)</text>
+<text x="1064" y="391.0" text-anchor="end" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="30" fill="#2fd3a8">35.02B</text>
+<rect x="88" y="478" width="1010" height="96" rx="12" fill="#131a24" stroke="#b9a6ff" stroke-opacity=".55"/>
+<rect x="88" y="478" width="9" height="96" rx="4" fill="#b9a6ff"/>
+<text x="126" y="537.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="600" fill="#eef2f7">레이어 2 n-gram 모듈</text>
+<text x="1064" y="536.0" text-anchor="end" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="30" fill="#b9a6ff">20.50B</text>
+<rect x="88" y="596" width="1010" height="52" rx="12" fill="#131a24" stroke="#f5c66b" stroke-opacity=".55"/>
+<rect x="88" y="596" width="9" height="52" rx="4" fill="#f5c66b"/>
+<text x="126" y="633.0" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="34" font-weight="600" fill="#eef2f7">비전 인코더 (텍스트에선 유휴)</text>
+<text x="1064" y="632.0" text-anchor="end" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="30" fill="#f5c66b">0.45B</text>
+<rect x="1150" y="306" width="362" height="332" rx="16" fill="#131a24" stroke="#243040"/>
+<text x="1331" y="412" text-anchor="middle" font-family="'SF Mono','JetBrains Mono','Menlo',monospace" font-size="94" font-weight="700" fill="#eef2f7">55.96B</text>
+<text x="1331" y="452" text-anchor="middle" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="23" fill="#93a0b1">logical parameters</text>
+<path d="M1190 490H1472" stroke="#243040"/>
+<text x="1331" y="544" text-anchor="middle" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="23" fill="#93a0b1">4비트 MLX 변환본 · 원본 릴리스 아님</text>
+<text x="88" y="858" font-family="'Pretendard','Noto Sans KR','Malgun Gothic',sans-serif" font-size="21" fill="#93a0b1">원래 공개에는 있던 별도 multi-token prediction 모듈은 이 변환에 없다</text>
+</svg>

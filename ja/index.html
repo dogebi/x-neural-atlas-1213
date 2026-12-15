@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja" data-theme-default="dark">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Atlas — Three.js で 1 トークンを Qwen4-35B-A3B の全層に通す 50 秒の解剖</title>
+<meta name="description" content="X(@SashaSawX) の 50 秒クリップを rea-video で分解：単一 HTML の Three.js 可視化 Neural Atlas、40 デコーダ層、Token inspector パネル、記録済み順伝播推論、コード/テンプレート描画 100%。">
+<meta name="theme-color" content="#f6f5fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0b14" media="(prefers-color-scheme: dark)">
+<script>(function(){try{var s=localStorage.getItem("theme");if(s==="light"||s==="dark")document.documentElement.dataset.theme=s;}catch(e){}})();</script>
+<link rel="stylesheet" href="../styles.css">
+<link rel="alternate" hreflang="ko" href="https://dogebi.github.io/x-neural-atlas-1213/">
+<link rel="alternate" hreflang="en" href="https://dogebi.github.io/x-neural-atlas-1213/en/">
+<link rel="alternate" hreflang="zh" href="https://dogebi.github.io/x-neural-atlas-1213/zh/">
+<link rel="alternate" hreflang="ja" href="https://dogebi.github.io/x-neural-atlas-1213/ja/">
+<link rel="alternate" hreflang="x-default" href="https://dogebi.github.io/x-neural-atlas-1213/">
+</head><body>
+<div class="topbar"><div class="wrap"><span>動画解剖ノート · X クリップ / 2026.12.15</span><span class="right"><button class="themebtn" type="button" data-theme-toggle aria-label="Toggle dark mode"><span class="moon" aria-hidden="true"></span><span class="sun" aria-hidden="true"></span></button><span class="langs"><a href="../">KO</a><a href="../en/">EN</a><a href="../zh/">中文</a><a class="on" href="../ja/">日本語</a></span></span></div></div>
+<header class="wrap"><div class="hero"><div>
+<p class="kicker">動画解剖ノート · X クリップ</p>
+<h1>1 トークンを<br>ネットワークの端まで<br><em>Neural Atlas · Qwen4-35B-A3B</em></h1>
+<p class="lede">Qwen4-35B-A3B の 40 デコーダ層を Three.js の 3D スタックとして並べ、1 トークンが埋め込みから出力まで文章をたどる様子を追うインタラクティブ可視化。50 秒クリップはアプリの画面録画で、コード/テンプレート描画 100%、音声なし。</p>
+</div><dl class="hero-meta">
+<dt>元動画</dt><dd>Sasha Saw (@SashaSawX)<br>X · 2026-12-13</dd>
+<dt>公開</dt><dd>2026-12-13 · 0:50 · 3340×2160</dd>
+<dt>対象</dt><dd>Neural Atlas · Qwen4-35B-A3B · Three.js · recorded inference</dd>
+</dl></div></header>
+<div class="wrap"><div class="shell"><aside class="toc">
+<div class="toc-title">目次</div>
+<a href="#s1">概要</a>
+<a href="#s2">何を見せるか</a>
+<a href="#s3">画面構成</a>
+<a href="#s4">動き</a>
+<a href="#s5">制作方式</a>
+<a href="#s6">仕様</a>
+<a href="#s7">出典</a>
+</aside><main>
+<section id="s1"><h2><span class="num">01</span>概要</h2>
+<p>50.2 秒、縦よりやや横長（3340×2160）のクリップ 1 本。音声はなく、画面は 1 つの Web アプリ。左と中央に 40 デコーダ層が 3D ブロックとして積まれ、右の Token inspector が現在トークンのベクトルと次トークン確率を示す。アプリは qwen-atlas リポジトリの単一 index.html でオフライン動作する。</p>
+<div class="kpis">
+<div class="kpi"><span class="v">50.2 秒</span><span class="k">動画の長さ</span></div>
+<div class="kpi"><span class="v">40 層</span><span class="k">デコーダ層 · 各層 256 experts</span></div>
+<div class="kpi"><span class="v">35B / 3B</span><span class="k">コアパラメータ / アクティブ</span></div>
+<div class="kpi"><span class="v">100%</span><span class="k">rea-video のコード/テンプレート描画判定</span></div>
+</div>
+<p class="small">数値は ffprobe・rea-video 分解・公開 qwen-atlas README による。</p>
+</section>
+<section id="s2"><h2><span class="num">02</span>何を見せるか</h2>
+<p>アプリ名は Neural Atlas。上部タブは Model view・Layer view・Parameters、右上に Field guide と設定。Model view は層ごとに 32×64 グリッドを持ち、明るさがそのシートの 2,048 個の測定値の相対的な大きさを表す。デコーダシートは注意入力を示し、その段階でエキスパート入力に切り替わる。</p>
+<ul><li>Model view — 40 層を 3D で回転、層を開いて行列演算を追う</li><li>Layer view — 8 つのルーティンググループ + 1 共有グループ、gate・up・down 射影と再生パルス</li><li>Parameters — 学習値の数を面積で表現、Matrix flow で正確な形状と演算順</li></ul>
+<p>Token inspector は現在トークン &#x27;the&#x27;（ID 279）と 2,048 次元ベクトルを正（シアン）・負（バイオレット）で表示し、次トークン確率を示す — lazy 95.8%、dog 0.4%、slow 0.4%、&#x27;_&#x27; 0.2%。下部に「Greedy decoding picks the top score.」。タイムラインは &#x27;The quick brown fox jumps over the&#x27; の 7/10 トークンで「Recorded inference」と記す。</p>
+</section>
+<section id="s3"><h2><span class="num">03</span>画面構成</h2>
+<p>背景は濃紺（#0b0f1a 系）。3D スタックは左のシアン Embedding から始まり、層ごとに緑・青・紫・マゼンタへ変わり、最後は金色の出力層。各層は 256 experts 分の薄いブロックの格子で、間にシアン/バイオレットの注意接続線が伸びる。層の上に &#x27;Embedding&#x27;、&#x27;Layer 18&#x27;、&#x27;GatedDeltaNet&#x27;、&#x27;Sparse attention&#x27; などのラベル、出力ブロック脇に次トークン &#x27;lazy&#x27; のチップがある。</p>
+<p>左下に &#x27;Drag to orbit&#x27;、&#x27;Zoom on a layer to open it&#x27;、&#x27;Click to inspect&#x27; のヒント。中央に再生コントロール（&#x27;Step by Token&#x27;、1×、&#x27;L18 · Expert input&#x27;）、タイムラインにトークンチップと 7/10。UI はガラスパネル、細い枠線、小さな等幅ラベル。</p>
+<figure><img src="../assets/frames/f_0.3.jpg" alt="冒頭 — 全体ビューと Token inspector" width="1114" height="720"><figcaption><b>00:00.3</b> 冒頭 — 全体ビューと Token inspector</figcaption></figure>
+<figure><img src="../assets/frames/f_12.jpg" alt="層を開く — &#x27;Layer 32 · Sparse attention&#x27; コールアウト" width="1114" height="720"><figcaption><b>00:12</b> 層を開く — &#x27;Layer 32 · Sparse attention&#x27; コールアウト</figcaption></figure>
+<figure><img src="../assets/frames/f_27.jpg" alt="Layer 24 · GatedDeltaNet ビュー" width="1114" height="720"><figcaption><b>00:27</b> Layer 24 · GatedDeltaNet ビュー</figcaption></figure>
+<figure><img src="../assets/frames/f_43.jpg" alt="後半 — ズームとカメラ移動" width="1114" height="720"><figcaption><b>00:43</b> 後半 — ズームとカメラ移動</figcaption></figure>
+</section>
+<section id="s4"><h2><span class="num">04</span>動き</h2>
+<p>2fps サンプルのフレーム差分は最初の 9 秒 0.6–1.4（ほぼ静止）、その後 3–10 に跳ね、17 秒・28 秒で 0.66 に戻る — 画面を動かすのは切断ではなく層へ向かうカメラ移動とズーム。最大は 43 秒の 11.55。縮小コピーで rea-video は 2 ショット（0–21.6 / 21.6–50.2）、1.2 回/分のカット、平均 25.1 秒、実写ショットなしと集計した。</p>
+<figure><img src="../assets/svg/ja/curve.svg" alt="動き" width="1400" height="760"><figcaption><b>FRAME DELTA</b></figcaption></figure>
+<p class="small">4K 原本では 21.7 秒・26.3 秒に 3 区間の境界が検出（スケール依存）。メタデータの r_frame_rate は 240fps、平均 54.78fps（2,750 フレーム）の可変フレーム。</p>
+</section>
+<section id="s5"><h2><span class="num">05</span>制作方式</h2>
+<p>rea-video の判定は「コード/テンプレート描画 100%」。原本は Three.js の単一 HTML ファイル（index.html）で、フォント・シェーダー・4 本の推論録画・重みサンプル・ライセンスを同梱しオフラインで動く。例示は MLX Community 4bit チェックポイントの記録済み順伝播 — HTML に測定値と重みの小サンプルが入り、ブラウザで演算デモを行う。ベクトルは 16bit 浮動小数に丸め、top-token スコアは元の計算から来たもの。</p>
+<p>この変換版の論理パラメータは 55,964,573,296：35B コア 35,016,578,176 + レイヤー 2 n-gram モジュール 20,501,423,872 + 視覚エンコーダ 446,571,248。テキストでは視覚は待機。プロンプトはチャットテンプレートなしの平文で、temperature は分布を再スケールするが記録済みの貪欲経路を保つ。</p>
+<figure><img src="../assets/svg/ja/ref01.svg" alt="制作方式" width="1600" height="900"><figcaption><b>PARAMETERS</b></figcaption></figure>
+<p class="small">rea-video は VLM なしで画素統計のみから判定した推定であり、画面録画との区別は完全ではない。</p>
+</section>
+<section id="s6"><h2><span class="num">06</span>仕様</h2>
+<div class="tablewrap"><table class="plain"><tbody><tr><td>長さ</td><td>50.201 秒</td></tr><tr><td>解像度 · fps</td><td>3340×2160 · メタデータ r_frame_rate 240fps / 平均 54.78fps（2,750 フレーム、可変）</td></tr><tr><td>コーデック · ビットレート</td><td>H.264 High L5.2 · 約 14.5 Mbps</td></tr><tr><td>ファイルサイズ</td><td>90.9 MB (90,858,294 bytes)</td></tr><tr><td>音声</td><td>なし — 映像ストリーム 1 本のみ</td></tr><tr><td>公開</td><td>2026-12-13 · X (@SashaSawX · Sasha Saw)</td></tr><tr><td>公開指標</td><td>再生 171,751 · いいね 1,562（0.91%）· リポスト 180 · コメント 56</td></tr><tr><td>プロジェクト</td><td>github.com/SashaSaw/qwen-atlas — Neural Atlas（単一 index.html）</td></tr></tbody></table></div>
+<p>rea-video 分解（1280×828 コピー）：2 ショット、1.2 カット/分、平均 25.1 秒、コード/テンプレート描画 100%、パッケージ表現 76 行（ハードイン 38・スケールポップ 4・タイプオン 2・スライドイン 1）。4K 240fps 原本（54.78fps 処理）での初回はパッケージ段階でセグフォルトし、縮小コピーで再実行した。</p>
+</section>
+<section id="s7"><h2><span class="num">07</span>出典</h2>
+<p>動画と可視化の権利は投稿者 Sasha Saw(@SashaSawX) と qwen-atlas リポジトリに帰属する。本ページは数値と画面を引用した解剖ノートで、元の mp4 はホストしない。権利者の要請があれば削除する。</p>
+<p>ソーシャルクリップには字幕・チャプターがなく、この動画には音声トラックもないためスクリプト節は設けていない。使用ツール：yt-dlp（取得・メタデータ）、ffprobe/ffmpeg（仕様・フレーム・変化曲線）、rea-video decompose（--no-stems --no-asr）、qwen-atlas README（技術詳細）。</p>
+<p><a href="https://x.com/SashaSawX/status/2131923400427753764" target="_blank" rel="noopener">元ポスト（X）</a></p>
+<p><a href="https://github.com/SashaSaw/qwen-atlas" target="_blank" rel="noopener">GitHub — SashaSaw/qwen-atlas</a></p>
+</section>
+<p class="small" style="padding-bottom:40px">元動画・フレーム・可視化の権利は投稿者とリポジトリにあります。引用目的の解剖ノートで、元 mp4 は配布しません。</p>
+</main></div></div>
+<footer><div class="wrap">
+<div>元動画：Sasha Saw (@SashaSawX) · X, 2026-12-13 · Neural Atlas<br>영상 해부 · 정리 dogebi</div><div>分析：yt-dlp · ffmpeg · rea-video<br>2026.12.15</div>
+</div></footer>
+<script>window.LANG="ja";</script>
+<script src="../theme.js" defer></script>
+<script>
+document.documentElement.style.scrollBehavior="auto";
+const links=[...document.querySelectorAll("aside.toc a")];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-15% 0px -70% 0px"});
+secs.forEach(s=>obs.observe(s));
+</script></body></html>
