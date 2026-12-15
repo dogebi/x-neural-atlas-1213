@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """x-neural-atlas-1213 — X(@SashaSawX) 50초 Three.js 'Neural Atlas' 데모 해부, 4개 언어."""
-import html, pathlib
+import html, json, pathlib, sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from scene_content import SCENE, TOKENS, PROBS, IDS
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATE = "2026.12.15"
@@ -295,6 +298,56 @@ def svg_curve(lang):
     return "\n".join(s) + "\n"
 
 
+def s3_lab(lang, pre):
+    """Section 03 — interactive reconstruction widget + anatomy table, palette, motion notes."""
+    sc = SCENE[lang]
+    w = []
+    w.append('<div class="scene-lab reveal" id="scene-lab">')
+    w.append(f'<div class="scene-top"><div><span class="scene-kick">{esc(sc["kick"])}</span>'
+             f'<h3 class="scene-title">{esc(sc["title"])}</h3></div>'
+             f'<span class="scene-mode">{esc(sc["mode"])}</span></div>')
+    w.append('<div class="scene-body">')
+    w.append(f'<div class="scene-stage"><canvas id="scene-canvas" aria-label="{esc(sc["aria"])}"></canvas>'
+             f'<div class="scene-hud"><span class="dot" aria-hidden="true"></span><span id="scene-hud-text">Layer 00 · GatedDeltaNet</span></div>'
+             f'<div class="scene-hint">{esc(sc["hint"])}</div></div>')
+    w.append('<aside class="scene-insp" aria-label="Token inspector">')
+    w.append(f'<div class="si-head"><span class="si-dot" aria-hidden="true"></span>{esc(sc["insp"])}</div>')
+    w.append(f'<div class="si-token"><small>{esc(sc["cur"])}</small>'
+             f'<div><strong id="si-token">the</strong><span id="si-id">ID 279</span></div></div>')
+    w.append(f'<div class="si-vecwrap"><div class="si-row"><small>{esc(sc["vec"])}</small>'
+             f'<span class="si-badge">{esc(sc["vecs"])}</span></div>'
+             '<canvas id="si-vec" aria-hidden="true"></canvas>'
+             f'<div class="si-legend"><span><i class="pos" aria-hidden="true"></i>{esc(sc["pos"])}</span>'
+             f'<span><i class="neg" aria-hidden="true"></i>{esc(sc["neg"])}</span></div></div>')
+    w.append(f'<div class="si-probs"><small>{esc(sc["next"])}</small><div id="si-probs"></div></div>')
+    w.append(f'<p class="si-note">{esc(sc["greedy"])}</p>')
+    w.append('</aside></div>')
+    w.append('<div class="scene-ctl">'
+             f'<button id="scene-play" type="button" aria-label="{esc(sc["pause"])}">Ⅱ</button>'
+             f'<input id="scene-range" type="range" min="0" max="39" step="1" value="0" aria-label="{esc(sc["layer"])}">'
+             f'<select id="scene-speed" aria-label="{esc(sc["speed"])}"><option value="0.5">0.5×</option>'
+             '<option value="1" selected>1×</option><option value="2">2×</option></select>'
+             f'<button id="scene-orbit" type="button" aria-pressed="true">{esc(sc["orbit"])}</button>'
+             f'<button id="scene-reset" type="button">{esc(sc["reset"])}</button></div>')
+    w.append(f'<div class="scene-tl"><small>{esc(sc["timeline"])}</small>'
+             '<div class="scene-tokens" id="scene-tokens"></div>'
+             f'<span class="scene-count" id="scene-count"></span></div>')
+    w.append(f'<p class="scene-note small">{esc(sc["note"])}</p>')
+    w.append('</div>')
+
+    w.append(f'<h3>{esc(sc["h3b"])}</h3>')
+    w.append(table(sc["rows"], sc["cols"], cls="plain scene-table"))
+    w.append(f'<h3>{esc(sc["h3c"])}</h3><div class="swatches">')
+    for hexv, label in sc["palette"]:
+        w.append(f'<span class="sw"><i style="background:{esc(hexv)}" aria-hidden="true"></i><code>{esc(hexv)}</code><em>{esc(label)}</em></span>')
+    w.append(f'</div><p class="small">{esc(sc["pald"])}</p>')
+    w.append(f'<h3>{esc(sc["h3d"])}</h3><div class="motion-grid">')
+    for title, desc in sc["motion"]:
+        w.append(f'<div class="motion-card reveal"><b>{esc(title)}</b><p>{esc(desc)}</p></div>')
+    w.append('</div>')
+    return w
+
+
 def page(lang, t):
     pre = "" if lang == "ko" else "../"
     w = []
@@ -354,6 +407,8 @@ def page(lang, t):
             w.append('<ul>' + "".join(f'<li>{esc(x)}</li>' for x in s["ul"]) + '</ul>')
         if "p2" in s:
             w.append(f'<p>{esc(s["p2"])}</p>')
+        if key == "s3":
+            w.extend(s3_lab(lang, pre))
         if "chart" in s:
             cid = s["chart"]
             w.append(f'<figure><img src="{pre}assets/svg/{lang}/{cid}.svg" alt="{esc(s["h"])}" width="{1600 if cid == "ref01" else 1400}" height="{900 if cid == "ref01" else 760}">'
@@ -375,7 +430,14 @@ def page(lang, t):
     w.append(f'<div>{esc(t["footer"][0])}<br>영상 해부 · 정리 dogebi</div><div>{esc(t["footer"][1])}<br>{DATE}</div>')
     w.append('</div></footer>')
     w.append(f'<script>window.LANG="{lang}";</script>')
+    sc = SCENE[lang]
+    runtime = {k: sc[k] for k in ("pause", "play", "gdn", "sa", "lnum", "emb", "head", "nexttag", "count", "orbit")}
+    w.append('<script>window.SCENE_TOKENS=' + json.dumps(TOKENS, ensure_ascii=False)
+             + ';window.SCENE_PROBS=' + json.dumps(PROBS, ensure_ascii=False)
+             + ';window.SCENE_IDS=' + json.dumps(IDS, ensure_ascii=False)
+             + ';window.SCENE_STR=' + json.dumps(runtime, ensure_ascii=False) + ';</script>')
     w.append(f'<script src="{pre}theme.js" defer></script>')
+    w.append(f'<script src="{pre}scene.js" defer></script>')
     w.append('<script>')
     w.append('document.documentElement.style.scrollBehavior="auto";')
     w.append('const links=[...document.querySelectorAll("aside.toc a")];')

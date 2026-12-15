@@ -51,6 +51,37 @@
 <section id="s3"><h2><span class="num">03</span>장면 구성</h2>
 <p>배경은 짙은 남색(#0b0f1a 계열). 3D 레이어는 왼쪽 임베딩(청록)에서 시작해 레이어마다 색이 초록·파랑·보라·마젠타로 변하고 마지막 출력 레이어는 황금색이다. 레이어마다 256 experts에 해당하는 얇은 블록들이 격자처럼 쌓이고, 사이로 청록/보라의 어텐션 연결선이 뻗는다. 레이어 위에는 &#x27;Embedding&#x27;, &#x27;Layer 18&#x27;, &#x27;GatedDeltaNet&#x27;, &#x27;Sparse attention&#x27; 같은 라벨이 붙고, 오른쪽 출력 블록 옆에 다음 토큰 &#x27;lazy&#x27; 칩이 뜬다.</p>
 <p>화면 하단 좌측에 조작 힌트(&#x27;Drag to orbit&#x27;, &#x27;Zoom on a layer to open it&#x27;, &#x27;Click to inspect&#x27;), 가운데 재생·스텝 컨트롤(&#x27;Step by Token&#x27;, 1×, &#x27;L18 · Expert input&#x27;), 타임라인에는 토큰 칩과 7/10 표시. UI는 글래스모피즘 패널과 얇은 테두리, 모노스페이스 소문자 라벨을 쓴다.</p>
+<div class="scene-lab reveal" id="scene-lab">
+<div class="scene-top"><div><span class="scene-kick">LIVE RECONSTRUCTION</span><h3 class="scene-title">Model view 재구성 — 레이어 40개를 토큰 파동이 관통한다</h3></div><span class="scene-mode">Model view · 40 layers</span></div>
+<div class="scene-body">
+<div class="scene-stage"><canvas id="scene-canvas" aria-label="Neural Atlas Model view 재구성 장면: 40개 디코더 레이어를 좌우로 펼친 3D 판 스택. 드래그로 회전하고 휠로 확대합니다."></canvas><div class="scene-hud"><span class="dot" aria-hidden="true"></span><span id="scene-hud-text">Layer 00 · GatedDeltaNet</span></div><div class="scene-hint">드래그 회전 · 휠 확대 · 더블클릭 시점 초기화</div></div>
+<aside class="scene-insp" aria-label="Token inspector">
+<div class="si-head"><span class="si-dot" aria-hidden="true"></span>Token inspector</div>
+<div class="si-token"><small>CURRENT TOKEN</small><div><strong id="si-token">the</strong><span id="si-id">ID 279</span></div></div>
+<div class="si-vecwrap"><div class="si-row"><small>TOKEN VECTOR</small><span class="si-badge">2,048 dims</span></div><canvas id="si-vec" aria-hidden="true"></canvas><div class="si-legend"><span><i class="pos" aria-hidden="true"></i>Positive</span><span><i class="neg" aria-hidden="true"></i>Negative</span></div></div>
+<div class="si-probs"><small>NEXT TOKEN PROBABILITIES</small><div id="si-probs"></div></div>
+<p class="si-note">“Greedy decoding picks the top score.”</p>
+</aside></div>
+<div class="scene-ctl"><button id="scene-play" type="button" aria-label="일시정지">Ⅱ</button><input id="scene-range" type="range" min="0" max="39" step="1" value="0" aria-label="실행 레이어"><select id="scene-speed" aria-label="재생 속도"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="scene-orbit" type="button" aria-pressed="true">자동 회전</button><button id="scene-reset" type="button">시점 초기화</button></div>
+<div class="scene-tl"><small>Timeline</small><div class="scene-tokens" id="scene-tokens"></div><span class="scene-count" id="scene-count"></span></div>
+<p class="scene-note small">원본 앱 화면을 코드로 다시 만든 스키매틱 뷰입니다 — 원본 클립의 프레임이 아닙니다. 레이어 40개·색상·구도는 클립 프레임에서 가져왔고, 토큰 벡터와 다음 토큰 확률은 본문에 인용한 프레임·README 예시 값(예: the → lazy 95.8%)을 따랐습니다.</p>
+</div>
+<h3>장면 요소 해부</h3>
+<div class="tablewrap"><table class="plain scene-table"><thead><tr><th>장면 요소</th><th>구성</th></tr></thead><tbody><tr><td>배경</td><td>짙은 남색에 가까운 거의 단색 바탕. 프레임 픽셀 샘플은 rgb(10, 13, 22) ≈ #0a0d16. 무대 중앙만 아주 약하게 밝고 사방으로 떨어지는 비네트, 눈에 띄는 텍스처·격자 없음.</td></tr><tr><td>레이어 스택</td><td>Model view의 주인공: 40개 디코더 레이어가 좌→우로 펼쳐진 얇은 판. 판 하나는 32×64 그리드(2,048개 측정값)를 밝기로 인코딩하고, 맨 왼쪽 Embedding(청록)과 맨 오른쪽 LM head(황금)가 양 끝을 잡는다.</td></tr><tr><td>레이어 종류</td><td>L00–L29는 GatedDeltaNet 30개, L30–L39는 Sparse attention 10개. 화면 아래 라벨 칩에 GatedDeltaNet ×30 · Sparse attention ×10 카운트가 함께 붙는다.</td></tr><tr><td>색상 그라데이션</td><td>Embedding 청록 계열(#54d9c2)에서 시작해 초록→파랑→보라→마젠타로 레이어마다 보간되고, LM head에서 황금(#e9b969)으로 끝난다. 라벨·연결선·확률 막대도 같은 색 계열을 쓴다.</td></tr><tr><td>전문가 구조</td><td>레이어 하나를 열면 판이 왼쪽부터 Q·K·V → Projection → Router → Mix → Experts(×8, 라우티드 8개 그리드) → Shared ×1 → Merge 밴드로 분해된다. 레이어당 256 experts 중 8개가 라우팅된다(프레임 실측 8/256, #141 · 20.1%).</td></tr><tr><td>연결선과 펄스</td><td>레이어 사이를 잇는 청록·보라 곡선 번들이 토큰의 흐름을 표현하고, 밝은 점(펄스)이 현재 레이어를 관통한다. 패널 상단에는 &#x27;Recorded inference&#x27; 배지가 붙는다.</td></tr><tr><td>라벨</td><td>무대 위에 &#x27;Embedding&#x27;, &#x27;Layer 08 · Sparse attention&#x27; 같은 콜아웃이 둥근 모노 칩으로 뜨고, 현재 레이어 아래에는 종류 콜아웃(GatedDeltaNet · Sparse attention)이 따라붙는다. 리더선은 없거나 아주 짧다.</td></tr><tr><td>다음 토큰 칩</td><td>LM head 오른쪽에 다음 토큰 후보 칩(&#x27;over&#x27;, &#x27;lazy&#x27; 등)과 작은 &#x27;next token&#x27; 캡션이 붙고, 타임라인의 현재 토큰이 넘어갈 때 함께 갱신된다.</td></tr><tr><td>Token inspector</td><td>오른쪽 글래스 패널. CURRENT TOKEN과 ID, 2,048차원 토큰 벡터(양수 시안·음수 바이올렛 막대, 0선 중심), 다음 토큰 확률 상위 4개 막대, 그리고 “Greedy decoding picks the top score.” 문구.</td></tr><tr><td>하단 바</td><td>왼쪽 조작 힌트 3개(&#x27;Drag to orbit&#x27;, &#x27;Zoom on a layer to open it&#x27;, &#x27;Click to inspect&#x27;), 가운데 재생·스텝 컨트롤(재생, ◀ ▶, 1×, Step by Token, 현재 레이어 셀렉트), 그 아래 토큰 타임라인 칩과 &#x27;n / 10 tokens&#x27; 카운터, 오른쪽 &#x27;Recorded inference&#x27; 배지.</td></tr><tr><td>상단 바</td><td>브랜드 &#x27;Neural Atlas&#x27;, 탭 3개(Model view·Layer view·Parameters), 우측 Field guide와 설정. 아래 모델 헤더는 Qwen4-35B-A3B · 35B core · 3B active · 40 layers · 256 experts/layer.</td></tr></tbody></table></div>
+<h3>색상 팔레트</h3><div class="swatches">
+<span class="sw"><i style="background:#0a0d16" aria-hidden="true"></i><code>#0a0d16</code><em>배경 (프레임 샘플)</em></span>
+<span class="sw"><i style="background:#54d9c2" aria-hidden="true"></i><code>#54d9c2</code><em>Embedding · 좌측 청록</em></span>
+<span class="sw"><i style="background:#3f8dff" aria-hidden="true"></i><code>#3f8dff</code><em>중반 파랑</em></span>
+<span class="sw"><i style="background:#8a6bff" aria-hidden="true"></i><code>#8a6bff</code><em>후반 보라</em></span>
+<span class="sw"><i style="background:#c66bff" aria-hidden="true"></i><code>#c66bff</code><em>마젠타 구간</em></span>
+<span class="sw"><i style="background:#e9b969" aria-hidden="true"></i><code>#e9b969</code><em>LM head · 황금</em></span>
+</div><p class="small">프레임 픽셀 샘플과 근사값. 보간 구간은 재현이며 원본의 정확한 색상 상수는 공개되지 않았다.</p>
+<h3>장면 속 모션</h3><div class="motion-grid">
+<div class="motion-card reveal"><b>카메라 궤도</b><p>드래그와 자동 회전으로 스택을 좌우로 돌린다. 원본 클립도 9초 이후 레이어를 향해 카메라가 이동·확대하며 화면을 바꾼다(04 절 곡선 참조).</p></div>
+<div class="motion-card reveal"><b>레이어 관통 펄스</b><p>밝은 점이 Embedding에서 LM head까지 40개 레이어를 차례로 통과하고, 지나간 레이어는 점등 상태로 남는다.</p></div>
+<div class="motion-card reveal"><b>토큰 스텝</b><p>펄스가 한 바퀴 돌 때마다 타임라인이 다음 토큰 칩으로 넘어가고, Token inspector의 벡터와 다음 토큰 확률이 함께 갱신된다.</p></div>
+<div class="motion-card reveal"><b>호흡하는 연결선</b><p>연결 곡선 위의 점들이 느리게 흐르고 현재 레이어·다음 토큰 칩이 은은하게 맥동한다.</p></div>
+</div>
 <figure><img src="assets/frames/f_0.3.jpg" alt="시작 — 모델 전체 뷰와 Token inspector" width="1114" height="720"><figcaption><b>00:00.3</b> 시작 — 모델 전체 뷰와 Token inspector</figcaption></figure>
 <figure><img src="assets/frames/f_12.jpg" alt="레이어 열기 — &#x27;Layer 32 · Sparse attention&#x27; 콜아웃" width="1114" height="720"><figcaption><b>00:12</b> 레이어 열기 — &#x27;Layer 32 · Sparse attention&#x27; 콜아웃</figcaption></figure>
 <figure><img src="assets/frames/f_27.jpg" alt="Layer 24 · GatedDeltaNet 뷰" width="1114" height="720"><figcaption><b>00:27</b> Layer 24 · GatedDeltaNet 뷰</figcaption></figure>
@@ -83,7 +114,9 @@
 <div>원본: Sasha Saw (@SashaSawX) · X, 2026-12-13 · Neural Atlas<br>영상 해부 · 정리 dogebi</div><div>분석: yt-dlp · ffmpeg · rea-video<br>2026.12.15</div>
 </div></footer>
 <script>window.LANG="ko";</script>
+<script>window.SCENE_TOKENS=["The", "quick", "brown", "fox", "jumps", "over", "the"];window.SCENE_PROBS={"The": [["quick", 86.2], ["first", 3.4], ["next", 1.7], ["same", 0.9]], "quick": [["brown", 97.4], ["little", 0.4], ["black", 0.3], ["red", 0.2]], "brown": [["fox", 98.9], ["bear", 0.2], ["dog", 0.2], ["cat", 0.1]], "fox": [["jumps", 95.2], ["runs", 1.4], ["is", 0.6], ["and", 0.3]], "jumps": [["over", 96.0], ["_", 0.3], ["across", 0.2], ["the", 0.2]], "over": [["the", 98.1], ["a", 0.4], ["_", 0.2], ["to", 0.1]], "the": [["lazy", 95.8], ["dog", 0.4], ["slow", 0.4], ["_", 0.2]]};window.SCENE_IDS={"The": 785, "quick": 3972, "brown": 14131, "fox": 21815, "jumps": 33875, "over": 1076, "the": 279};window.SCENE_STR={"pause": "일시정지", "play": "재생", "gdn": "GatedDeltaNet", "sa": "Sparse attention", "lnum": "Layer", "emb": "Embedding", "head": "LM head", "nexttag": "next token", "count": "{n} / 10 tokens", "orbit": "자동 회전"};</script>
 <script src="theme.js" defer></script>
+<script src="scene.js" defer></script>
 <script>
 document.documentElement.style.scrollBehavior="auto";
 const links=[...document.querySelectorAll("aside.toc a")];

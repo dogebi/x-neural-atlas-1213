@@ -51,6 +51,37 @@
 <section id="s3"><h2><span class="num">03</span>画面構成</h2>
 <p>背景は濃紺（#0b0f1a 系）。3D スタックは左のシアン Embedding から始まり、層ごとに緑・青・紫・マゼンタへ変わり、最後は金色の出力層。各層は 256 experts 分の薄いブロックの格子で、間にシアン/バイオレットの注意接続線が伸びる。層の上に &#x27;Embedding&#x27;、&#x27;Layer 18&#x27;、&#x27;GatedDeltaNet&#x27;、&#x27;Sparse attention&#x27; などのラベル、出力ブロック脇に次トークン &#x27;lazy&#x27; のチップがある。</p>
 <p>左下に &#x27;Drag to orbit&#x27;、&#x27;Zoom on a layer to open it&#x27;、&#x27;Click to inspect&#x27; のヒント。中央に再生コントロール（&#x27;Step by Token&#x27;、1×、&#x27;L18 · Expert input&#x27;）、タイムラインにトークンチップと 7/10。UI はガラスパネル、細い枠線、小さな等幅ラベル。</p>
+<div class="scene-lab reveal" id="scene-lab">
+<div class="scene-top"><div><span class="scene-kick">LIVE RECONSTRUCTION</span><h3 class="scene-title">Model view 再構成 — トークンのパルスが 40 層を貫く</h3></div><span class="scene-mode">Model view · 40 layers</span></div>
+<div class="scene-body">
+<div class="scene-stage"><canvas id="scene-canvas" aria-label="Neural Atlas Model view 再構成シーン：40 デコーダ層を左右に並べた 3D プレートのスタック。ドラッグで回転、ホイールで拡大します。"></canvas><div class="scene-hud"><span class="dot" aria-hidden="true"></span><span id="scene-hud-text">Layer 00 · GatedDeltaNet</span></div><div class="scene-hint">ドラッグで回転 · ホイールで拡大 · ダブルクリックで視点リセット</div></div>
+<aside class="scene-insp" aria-label="Token inspector">
+<div class="si-head"><span class="si-dot" aria-hidden="true"></span>Token inspector</div>
+<div class="si-token"><small>CURRENT TOKEN</small><div><strong id="si-token">the</strong><span id="si-id">ID 279</span></div></div>
+<div class="si-vecwrap"><div class="si-row"><small>TOKEN VECTOR</small><span class="si-badge">2,048 dims</span></div><canvas id="si-vec" aria-hidden="true"></canvas><div class="si-legend"><span><i class="pos" aria-hidden="true"></i>Positive</span><span><i class="neg" aria-hidden="true"></i>Negative</span></div></div>
+<div class="si-probs"><small>NEXT TOKEN PROBABILITIES</small><div id="si-probs"></div></div>
+<p class="si-note">“Greedy decoding picks the top score.”</p>
+</aside></div>
+<div class="scene-ctl"><button id="scene-play" type="button" aria-label="一時停止">Ⅱ</button><input id="scene-range" type="range" min="0" max="39" step="1" value="0" aria-label="実行レイヤー"><select id="scene-speed" aria-label="再生速度"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><button id="scene-orbit" type="button" aria-pressed="true">自動回転</button><button id="scene-reset" type="button">視点リセット</button></div>
+<div class="scene-tl"><small>Timeline</small><div class="scene-tokens" id="scene-tokens"></div><span class="scene-count" id="scene-count"></span></div>
+<p class="scene-note small">オリジナルアプリの画面をコードで再構成した概念図で、クリップのフレームではありません。層数・色・構図はクリップのフレームに基づき、トークンベクトルと次トークン確率は本ページで引用した例（例：the → lazy 95.8%）に従います。</p>
+</div>
+<h3>画面要素の解剖</h3>
+<div class="tablewrap"><table class="plain scene-table"><thead><tr><th>画面要素</th><th>構成</th></tr></thead><tbody><tr><td>背景</td><td>ほぼ単色の濃紺。フレームのピクセルサンプルは rgb(10, 13, 22) ≈ #0a0d16。ステージ中央だけわずかに明るく、周辺へ落ちるビネット。目立つテクスチャや格子はない。</td></tr><tr><td>レイヤースタック</td><td>Model view の主役：40 デコーダ層を左から右へ薄いプレートとして並べる。1 枚のプレートは 32×64 グリッド（2,048 個の測定値）を明るさで符号化し、左端に Embedding（シアン）、右端に LM head（金）。</td></tr><tr><td>レイヤー種別</td><td>L00–L29 は GatedDeltaNet が 30 層、L30–L39 は Sparse attention が 10 層。ステージ下のラベルチップに GatedDeltaNet ×30・Sparse attention ×10 のカウントが付く。</td></tr><tr><td>色のグラデーション</td><td>シアンの Embedding（#54d9c2 系）から始まり、層ごとに緑→青→紫→マゼンタへ補間、LM head で金色（#e9b969 系）に終わる。ラベル・接続線・確率バーも同系統の色を使う。</td></tr><tr><td>エキスパート構造</td><td>1 層を開くとプレートは左から Q·K·V → Projection → Router → Mix → Experts（×8 のルーティンググリッド）→ Shared ×1 → Merge の帯に分かれる。1 層 256 experts のうち 8 がルーティング（フレーム実測 8/256、#141・20.1%）。</td></tr><tr><td>接続線とパルス</td><td>隣り合う層をシアンとヴァイオレットの曲線束が結びトークンの流れを示し、明るい点（パルス）が現在の層を貫く。下部パネルに &#x27;Recorded inference&#x27; バッジ。</td></tr><tr><td>ラベル</td><td>ステージ上に &#x27;Embedding&#x27;、&#x27;Layer 08 · Sparse attention&#x27; などのコールアウトが角丸の等幅チップで浮かび、現在の層の下には種別コールアウトが付く。リーダー線は短いか無し。</td></tr><tr><td>次トークンチップ</td><td>LM head の右に次トークン候補のチップ（&#x27;over&#x27;、&#x27;lazy&#x27; など）と小さな &#x27;next token&#x27; キャプションが付き、タイムラインの現在トークンと一緒に更新される。</td></tr><tr><td>Token inspector</td><td>右のガラスパネル。CURRENT TOKEN と ID、2,048 次元トークンベクトル（正はシアン・負はヴァイオレット、0 線を挟む棒）、次トークン確率の上位 4 本、そして “Greedy decoding picks the top score.” の一文。</td></tr><tr><td>下部バー</td><td>左に 3 つのヒント（&#x27;Drag to orbit&#x27;、&#x27;Zoom on a layer to open it&#x27;、&#x27;Click to inspect&#x27;）、中央に再生・ステップ操作（再生、◀ ▶、1×、Step by Token、現在レイヤーのセレクト）、その下にトークンのタイムラインチップと &#x27;n / 10 tokens&#x27;、右に &#x27;Recorded inference&#x27; バッジ。</td></tr><tr><td>上部バー</td><td>ブランド &#x27;Neural Atlas&#x27;、タブ 3 つ（Model view・Layer view・Parameters）、右に Field guide と設定。下のモデルヘッダーは Qwen4-35B-A3B · 35B core · 3B active · 40 layers · 256 experts/layer。</td></tr></tbody></table></div>
+<h3>カラーパレット</h3><div class="swatches">
+<span class="sw"><i style="background:#0a0d16" aria-hidden="true"></i><code>#0a0d16</code><em>背景（フレームサンプル）</em></span>
+<span class="sw"><i style="background:#54d9c2" aria-hidden="true"></i><code>#54d9c2</code><em>Embedding・左のシアン</em></span>
+<span class="sw"><i style="background:#3f8dff" aria-hidden="true"></i><code>#3f8dff</code><em>中盤の青</em></span>
+<span class="sw"><i style="background:#8a6bff" aria-hidden="true"></i><code>#8a6bff</code><em>後半の紫</em></span>
+<span class="sw"><i style="background:#c66bff" aria-hidden="true"></i><code>#c66bff</code><em>マゼンタ区間</em></span>
+<span class="sw"><i style="background:#e9b969" aria-hidden="true"></i><code>#e9b969</code><em>LM head・金</em></span>
+</div><p class="small">フレームのピクセルサンプルと近似値。補間区間は再構成であり、アプリの正確な色定数は公開されていない。</p>
+<h3>シーン内の動き</h3><div class="motion-grid">
+<div class="motion-card reveal"><b>カメラ回転</b><p>ドラッグと自動回転でスタックを左右に回す。元のクリップも 9 秒以降はカメラが層へ寄り拡大して画面を変える（04 節の曲線参照）。</p></div>
+<div class="motion-card reveal"><b>層を貫くパルス</b><p>明るい点が Embedding から LM head まで 40 層を順に通り、通過した層は点灯したまま残る。</p></div>
+<div class="motion-card reveal"><b>トークンステップ</b><p>パルスが一周するたびにタイムラインが次のトークンチップへ進み、Token inspector のベクトルと次トークン確率が更新される。</p></div>
+<div class="motion-card reveal"><b>呼吸する接続線</b><p>接続曲線上の点がゆっくり流れ、現在の層と次トークンチップが淡く脈動する。</p></div>
+</div>
 <figure><img src="../assets/frames/f_0.3.jpg" alt="冒頭 — 全体ビューと Token inspector" width="1114" height="720"><figcaption><b>00:00.3</b> 冒頭 — 全体ビューと Token inspector</figcaption></figure>
 <figure><img src="../assets/frames/f_12.jpg" alt="層を開く — &#x27;Layer 32 · Sparse attention&#x27; コールアウト" width="1114" height="720"><figcaption><b>00:12</b> 層を開く — &#x27;Layer 32 · Sparse attention&#x27; コールアウト</figcaption></figure>
 <figure><img src="../assets/frames/f_27.jpg" alt="Layer 24 · GatedDeltaNet ビュー" width="1114" height="720"><figcaption><b>00:27</b> Layer 24 · GatedDeltaNet ビュー</figcaption></figure>
@@ -83,7 +114,9 @@
 <div>元動画：Sasha Saw (@SashaSawX) · X, 2026-12-13 · Neural Atlas<br>영상 해부 · 정리 dogebi</div><div>分析：yt-dlp · ffmpeg · rea-video<br>2026.12.15</div>
 </div></footer>
 <script>window.LANG="ja";</script>
+<script>window.SCENE_TOKENS=["The", "quick", "brown", "fox", "jumps", "over", "the"];window.SCENE_PROBS={"The": [["quick", 86.2], ["first", 3.4], ["next", 1.7], ["same", 0.9]], "quick": [["brown", 97.4], ["little", 0.4], ["black", 0.3], ["red", 0.2]], "brown": [["fox", 98.9], ["bear", 0.2], ["dog", 0.2], ["cat", 0.1]], "fox": [["jumps", 95.2], ["runs", 1.4], ["is", 0.6], ["and", 0.3]], "jumps": [["over", 96.0], ["_", 0.3], ["across", 0.2], ["the", 0.2]], "over": [["the", 98.1], ["a", 0.4], ["_", 0.2], ["to", 0.1]], "the": [["lazy", 95.8], ["dog", 0.4], ["slow", 0.4], ["_", 0.2]]};window.SCENE_IDS={"The": 785, "quick": 3972, "brown": 14131, "fox": 21815, "jumps": 33875, "over": 1076, "the": 279};window.SCENE_STR={"pause": "一時停止", "play": "再生", "gdn": "GatedDeltaNet", "sa": "Sparse attention", "lnum": "Layer", "emb": "Embedding", "head": "LM head", "nexttag": "next token", "count": "{n} / 10 tokens", "orbit": "自動回転"};</script>
 <script src="../theme.js" defer></script>
+<script src="../scene.js" defer></script>
 <script>
 document.documentElement.style.scrollBehavior="auto";
 const links=[...document.querySelectorAll("aside.toc a")];
