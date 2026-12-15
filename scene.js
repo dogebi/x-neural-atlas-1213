@@ -535,6 +535,28 @@
     reveals.forEach(function (el) { ro.observe(el); });
   }
 
+  /* clip frames: click the frame or its corner button to pause the motion */
+  document.querySelectorAll('.shot').forEach(function (fig) {
+    var btn = fig.querySelector('.shot-toggle');
+    function setPaused(p) {
+      fig.classList.toggle('paused', p);
+      if (!btn) return;
+      btn.textContent = p ? '▶' : 'Ⅱ';
+      btn.setAttribute('aria-pressed', String(!p));
+      btn.setAttribute('aria-label', p ? (str.play || 'Play') : (str.pause || 'Pause'));
+    }
+    var toggle = function (ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      setPaused(!fig.classList.contains('paused'));
+    };
+    if (btn) btn.addEventListener('click', toggle);
+    var frame = fig.querySelector('.shot-frame');
+    if (frame) frame.addEventListener('click', function (ev) {
+      if (ev.target.closest && ev.target.closest('.shot-toggle')) return;
+      setPaused(!fig.classList.contains('paused'));
+    });
+  });
+
   syncPlay();
   syncInspector();
   if (range) range.value = String(Math.round(st.progress));

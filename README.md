@@ -9,7 +9,7 @@ X(@SashaSawX / Sasha Saw)의 50초 클립 — Three.js 단일 HTML 'Neural Atlas
 
 ## 구성
 
-- `scripts/build.py` + `scripts/scene_content.py` — 4개 언어 index.html, 03 절 장면 재구성 위젯·해부 표·팔레트·모션 카드, 언어별 변화 곡선 SVG
+- `scripts/build.py` + `scripts/scene_content.py` — 4개 언어 index.html, 03 절 장면 재구성 위젯·해부 표·팔레트·모션 카드·모션 효과 클립 프레임 4장, 언어별 변화 곡선 SVG
 - `scene.js` — 03 절 인터랙티브 캔버스 재구성(레이어 40개, 토큰 펄스, 궤도 카메라, Token inspector, 타임라인)
 - `scripts/make_svgs.py` + `charts.json` — 파라미터 구성 스택 SVG
 - `styles.css`(FileOS 다크/라이트) · `theme.js` — 테마 토글

@@ -33,6 +33,8 @@ SCENE = {
  "head": "LM head",
  "nexttag": "next token",
  "note": "원본 앱 화면을 코드로 다시 만든 스키매틱 뷰입니다 — 원본 클립의 프레임이 아닙니다. 레이어 40개·색상·구도는 클립 프레임에서 가져왔고, 토큰 벡터와 다음 토큰 확률은 본문에 인용한 프레임·README 예시 값(예: the → lazy 95.8%)을 따랐습니다.",
+ "h3e": "클립 프레임 — 카메라 모션 재생",
+ "shotnote": "각 이미지는 원본 클립의 스틸입니다. 그 위의 줌·팬·스윕·펄스는 이 장면의 카메라 움직임을 흉내 낸 웹 효과이며 원본 영상이 아닙니다. 우하단 버튼이나 이미지를 클릭하면 멈춥니다.",
  "h3b": "장면 요소 해부",
  "cols": ["장면 요소", "구성"],
  "rows": [
@@ -95,6 +97,8 @@ SCENE = {
  "head": "LM head",
  "nexttag": "next token",
  "note": "A schematic view rebuilt in code from the app's screens — not a frame of the clip. Layer count, colours and layout come from the clip frames; the token vector and next-token probabilities follow the examples quoted on this page (e.g. the → lazy 95.8%).",
+ "h3e": "Clip frames — camera motion playback",
+ "shotnote": "Each image is a still from the source clip. The zoom, pan, sweep and pulse layered over it are web effects imitating the scene's camera moves, not footage from the video. Click the corner button or the frame to pause.",
  "h3b": "Anatomy of the scene",
  "cols": ["Scene element", "Composition"],
  "rows": [
@@ -157,6 +161,8 @@ SCENE = {
  "head": "LM head",
  "nexttag": "next token",
  "note": "本画面是用代码重建的示意视图，并非原始短片帧。层数、颜色与构图取自短片画面；token 向量与下一 token 概率沿用本页引用示例（如 the → lazy 95.8%）。",
+ "h3e": "短片帧 — 镜头运动播放",
+ "shotnote": "每张图都是原短片的静帧。叠加其上的缩放、平移、扫光与脉冲是模拟该镜头运动的网页效果，并非原视频。点击右下角按钮或画面即可暂停。",
  "h3b": "画面要素拆解",
  "cols": ["画面要素", "构成"],
  "rows": [
@@ -219,6 +225,8 @@ SCENE = {
  "head": "LM head",
  "nexttag": "next token",
  "note": "オリジナルアプリの画面をコードで再構成した概念図で、クリップのフレームではありません。層数・色・構図はクリップのフレームに基づき、トークンベクトルと次トークン確率は本ページで引用した例（例：the → lazy 95.8%）に従います。",
+ "h3e": "クリップフレーム — カメラモーション再生",
+ "shotnote": "各画像は元クリップのスチルです。その上のズーム・パン・スイープ・パルスは、このシーンのカメラの動きを模したウェブ演出で、元映像ではありません。右下のボタンか画像をクリックで停止できます。",
  "h3b": "画面要素の解剖",
  "cols": ["画面要素", "構成"],
  "rows": [

@@ -298,8 +298,8 @@ def svg_curve(lang):
     return "\n".join(s) + "\n"
 
 
-def s3_lab(lang, pre):
-    """Section 03 — interactive reconstruction widget + anatomy table, palette, motion notes."""
+def s3_lab(lang, pre, t):
+    """Section 03 — interactive reconstruction widget + anatomy table, palette, motion notes, animated frames."""
     sc = SCENE[lang]
     w = []
     w.append('<div class="scene-lab reveal" id="scene-lab">')
@@ -345,6 +345,20 @@ def s3_lab(lang, pre):
     for title, desc in sc["motion"]:
         w.append(f'<div class="motion-card reveal"><b>{esc(title)}</b><p>{esc(desc)}</p></div>')
     w.append('</div>')
+    w.append(f'<h3>{esc(sc["h3e"])}</h3><div class="shot-grid">')
+    for i, (fn, ts, cap) in enumerate(t["s3"]["figs"]):
+        w.append(
+            f'<figure class="shot reveal shot-{i}" data-shot="{i}">'
+            f'<div class="shot-frame">'
+            f'<img src="{pre}assets/frames/{fn}" alt="{esc(cap)}" width="1114" height="720">'
+            f'<span class="shot-sweep" aria-hidden="true"></span>'
+            f'<span class="shot-pulse" aria-hidden="true"></span>'
+            f'<span class="shot-bar" aria-hidden="true"></span>'
+            f'<button class="shot-toggle" type="button" aria-pressed="true" aria-label="{esc(sc["pause"])}">Ⅱ</button>'
+            f'</div>'
+            f'<figcaption><b>{esc(ts)}</b> {esc(cap)}</figcaption></figure>')
+    w.append('</div>')
+    w.append(f'<p class="small">{esc(sc["shotnote"])}</p>')
     return w
 
 
@@ -408,12 +422,12 @@ def page(lang, t):
         if "p2" in s:
             w.append(f'<p>{esc(s["p2"])}</p>')
         if key == "s3":
-            w.extend(s3_lab(lang, pre))
+            w.extend(s3_lab(lang, pre, t))
         if "chart" in s:
             cid = s["chart"]
             w.append(f'<figure><img src="{pre}assets/svg/{lang}/{cid}.svg" alt="{esc(s["h"])}" width="{1600 if cid == "ref01" else 1400}" height="{900 if cid == "ref01" else 760}">'
                      f'<figcaption><b>{"FRAME DELTA" if cid == "curve" else "PARAMETERS"}</b></figcaption></figure>')
-        if "figs" in s:
+        if "figs" in s and key != "s3":
             for fn, ts, cap in s["figs"]:
                 w.append(f'<figure><img src="{pre}assets/frames/{fn}" alt="{esc(cap)}" width="1114" height="720">'
                          f'<figcaption><b>{esc(ts)}</b> {esc(cap)}</figcaption></figure>')

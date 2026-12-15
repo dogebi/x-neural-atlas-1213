@@ -466,3 +466,95 @@ table.scene-table td:first-child { color: var(--ink); font-weight: 500; white-sp
   table.scene-table td:first-child { white-space: normal; }
   .scene-stage { min-height: 230px; }
 }
+
+/* ---------- section 03: clip frames with camera-motion effects ---------- */
+.shot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 14px 0 10px; }
+.shot { margin: 0; min-width: 0; }
+.shot-frame {
+  position: relative; overflow: hidden; aspect-ratio: 1114 / 720;
+  border: 1px solid var(--edge); border-radius: var(--radius);
+  background: var(--fig-bg); box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.shot-frame img {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  border: 0; border-radius: 0; box-shadow: none;
+  will-change: transform; backface-visibility: hidden;
+}
+.shot-0 .shot-frame img { transform-origin: 50% 48%; animation: shot-kb0 15s ease-in-out infinite alternate; }
+.shot-1 .shot-frame img { transform-origin: 62% 36%; animation: shot-kb1 13s ease-in-out infinite alternate; }
+.shot-2 .shot-frame img { transform-origin: 50% 50%; animation: shot-kb2 14s ease-in-out infinite alternate; }
+.shot-3 .shot-frame img { transform-origin: 45% 55%; animation: shot-kb3 16s ease-in-out infinite alternate; }
+@keyframes shot-kb0 {
+  from { transform: scale(1.07) translate(0.6%, 0.4%); }
+  to   { transform: scale(1.0) translate(-0.4%, -0.2%); }
+}
+@keyframes shot-kb1 {
+  from { transform: scale(1.0) translate(0, 0); }
+  to   { transform: scale(1.1) translate(-1.6%, 1.0%); }
+}
+@keyframes shot-kb2 {
+  from { transform: scale(1.06) translate(1.8%, 0); }
+  to   { transform: scale(1.06) translate(-1.8%, 0); }
+}
+@keyframes shot-kb3 {
+  from { transform: scale(1.0) translate(0, 0); }
+  to   { transform: scale(1.08) translate(-1.4%, -1.1%); }
+}
+
+.shot-0 { --py: 52%; --px1: 12%; --px2: 64%; --pd: 0s; }
+.shot-1 { --py: 48%; --px1: 12%; --px2: 60%; --pd: .9s; }
+.shot-2 { --py: 48%; --px1: 12%; --px2: 62%; --pd: 1.7s; }
+.shot-3 { --py: 48%; --px1: 12%; --px2: 62%; --pd: .4s; }
+
+.shot-sweep {
+  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen;
+  background: linear-gradient(105deg, transparent 38%, rgba(140, 240, 230, .11) 50%, transparent 62%);
+  transform: translateX(-125%);
+  animation: shot-sweep 8.5s ease-in-out infinite;
+}
+@keyframes shot-sweep {
+  0% { transform: translateX(-125%); }
+  55%, 100% { transform: translateX(125%); }
+}
+.shot-pulse {
+  position: absolute; left: var(--px1); top: var(--py);
+  width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #f2fffc 0%, #7ff0e2 42%, rgba(127, 240, 226, 0) 72%);
+  box-shadow: 0 0 10px #6fe3d4, 0 0 22px rgba(111, 227, 212, .55);
+  animation: shot-run 3.1s cubic-bezier(.45, .05, .55, .95) infinite;
+  animation-delay: var(--pd);
+}
+@keyframes shot-run {
+  0% { left: var(--px1); opacity: 0; }
+  10% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: var(--px2); opacity: 0; }
+}
+.shot-bar {
+  position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 5px;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .14em; text-transform: uppercase;
+  color: #b8f5ec; background: rgba(8, 12, 21, .62); border: 1px solid rgba(255, 255, 255, .13);
+  border-radius: 999px; padding: 4px 8px; backdrop-filter: blur(4px); pointer-events: none;
+}
+.shot-bar::before {
+  content: ""; width: 5px; height: 5px; border-radius: 50%;
+  background: #54d9c2; box-shadow: 0 0 6px #54d9c2; animation: scene-pulse 1.6s ease-in-out infinite;
+}
+.shot-bar::after { content: "MOTION"; }
+.shot-toggle {
+  position: absolute; right: 9px; bottom: 9px; width: 28px; height: 28px;
+  display: grid; place-items: center; cursor: pointer;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .26);
+  background: rgba(8, 12, 21, .62); color: #e8f6f4;
+  font-family: var(--mono); font-size: 11px; backdrop-filter: blur(4px);
+}
+.shot-toggle:hover { border-color: #54d9c2; color: #fff; }
+.shot.paused .shot-frame * { animation-play-state: paused !important; }
+.motion-ready .shot.reveal:not(.in) .shot-frame * { animation-play-state: paused; }
+.motion-ready .shot.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 720px) {
+  .shot-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
